@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Trí tuệ nhân tạo</title>
+</head>
+<body>
+    <div style="text-align: right;font-size: 18px;color: aqua;font-weight:bold;padding-right: 10px">
+    Nhóm của Hải và Bảo
+    </div>
+<table border="1" width="100%"
+style="border-collapse:collapse;text-align:center">
+    <tr style="height:60px">
+        <td colspan="3"
+        style="font-size:30px;color:red">
+            Trí tuệ nhân tạo
+        </td>
+    </tr>
+    <tr>
+        <td width="20%">
+            <table border="1" width="100%"
+            style="border-collapse:collapse">
+                <tr style="height:120px">
+                    <td onclick="hienAnh('h1.jpg')">
+                        Hình 1
+                    </td>
+                </tr>
+                <tr style="height:120px">
+                    <td onclick="hienAnh('h2.jpg')">
+                        Hình 2
+                    </td>
+                </tr>
+                <tr style="height:120px">
+                    <td onclick="hienAnh('h3.jpg')">
+                        Hình 3
+                    </td>
+                </tr>
+            </table>
+        </td>
+        <td width="60%" id="khung"
+        style="height:360px">
+            Chọn hình ảnh hoặc video để hiển thị
+        </td>
+        <td width="20%">
+            <table border="1" width="100%"
+            style="border-collapse:collapse">
+                <tr style="height:120px">
+                    <td onclick="hienAnh('h4.jpg')">
+                        Hình 4
+                    </td>
+                </tr>
+                <tr style="height:120px">
+                    <td onclick="hienVideo('https://www.youtube.com/watch?v=NgepFbxFUyg&t=76s&pp=ygUWdHLDrSB0deG7hyBuaMOibiB04bqhbw%3D%3')">
+                        Video 1
+                    </td>
+                </tr>
+                <tr style="height:120px">
+                    <td onclick="hienVideo('https://youtu.be/jy_eX08YaMg?si=zvz6uU5sK0A1Zv09')">
+                        Video 2
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+    <tr style="height:60px; text-align:left; font-size:18px">
+        <td colspan="3">
+        <b>Trí tuệ nhân tạo (AI)</b> là lĩnh vực khoa học máy tính nghiên cứu và phát triển các hệ thống, phần mềm giúp máy móc nhận thức, học tập, suy luận, giải quyết vấn đề và ra quyết định dựa trên dữ liệu. 
+        <br>Khái niệm này xuất hiện lần đầu năm 1956 tại Hội nghị Dartmouth và bùng nổ mạnh mẽ nhờ học máy, học sâu, mạng nơ-ron và kiến trúc transformer.</br
+        <b>Các loại AI phổ biến</b>
+        <br>AI hẹp (ANI): Phổ biến nhất hiện nay, chuyên cho một nhiệm vụ cụ thể (nhận diện khuôn mặt, dịch thuật, lọc spam, gợi ý nội dung).</br>
+        <br>AI tạo sinh (Generative AI): Tạo nội dung mới như văn bản, hình ảnh, âm thanh, video.</br>
+        <br>Tác nhân AI (AI Agent): Tự động thực hiện chuỗi tác vụ hoặc tương tác với môi trường để đạt mục tiêu.</br>
+        <br>AI tổng quát (AGI): Mục tiêu dài hạn hướng tới khả năng học và xử lý đa nhiệm trí tuệ tương đương con người, hiện vẫn ở giai đoạn nghiên cứu.</br>
+        <b>Ứng dụng thực tế</b>
+        <br>Đời sống & làm việc: Trợ lý ảo, chatbot, tóm tắt tài liệu, sắp xếp email.</br>
+        <br>Kinh tế & hạ tầng: Tự động hóa sản xuất, phân tích tài chính, hỗ trợ chẩn đoán y tế, tối ưu vận tải.</br>
+        <br>Bối cảnh tại Việt Nam: Nhu cầu nhân lực AI tăng cao (mức lương tham khảo phổ biến khoảng 12–50 triệu VNĐ/tháng, cao hơn ở cấp quản lý/chuyên gia), đi cùng các đầu tư hạ tầng dữ liệu và yêu cầu quản trị AI có trách nhiệm.</br>
+        <b>Rủi ro & thách thức</b>
+        <br>Thiên vị dữ liệu, sai lệch thông tin, chi phí tính toán và phụ thuộc công nghệ.</br>
+        <br>Quyền riêng tư, bản quyền, an toàn thông tin và khung pháp lý.</br>
+        </td>
+    </tr>
+</table>
+<script>
+function hienAnh(ten) {
+    let khung = document.getElementById("khung");
+    khung.innerHTML = "";
+    let img = document.createElement("img");
+    img.src = ten;
+    img.style.width = "90%";
+    img.style.height = "330px";
+    img.style.objectFit = "contain";
+    img.onerror = function() {
+        khung.innerHTML = "Không tìm thấy hình ảnh!";
+    };
+    khung.appendChild(img);
+}
+function hienVideo(link) {
+    let khung = document.getElementById("khung");
+    khung.innerHTML = "";
+    let maVideo;
+    if (link.includes("youtu.be/")) {
+        maVideo = link.split("youtu.be/")[1].split("?")[0];
+    } else {
+        maVideo = new URL(link).searchParams.get("v");
+    }
+    let video = document.createElement("iframe");
+
+    video.src = "https://www.youtube.com/embed/" + maVideo;
+    video.style.width = "90%";
+    video.style.height = "330px";
+    video.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    video.allowFullscreen = true;
+    khung.appendChild(video);
+}
+</script>
+
+</body>
+</html>
